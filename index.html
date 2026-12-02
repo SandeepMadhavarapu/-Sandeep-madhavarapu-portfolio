@@ -49,6 +49,21 @@
       .preview { order:1; }
       .collection { aspect-ratio:auto; min-height:170px; }
     }
+  
+    .intro { display:grid; grid-template-columns:1.15fr 1fr; gap:6%; align-items:end; }
+    .intro h1 { font-size:clamp(3rem,6.4vw,5.8rem); line-height:.98; }
+    .intro h1 i { color:#165740; font-weight:400; }
+    .intro p { max-width:38ch; padding-bottom:4px; }
+    .name { font-family:Georgia,serif; font-size:1.25rem; }
+    .label { color:#75502b; }
+    .preview { border:1px solid #b7c5b8; }
+    .collection { background:#342a24; color:#fff2d8; border:8px double #a99271; border-radius:2px; }
+    .collection span { line-height:1.9; }
+    @media (max-width:700px) {
+      .intro { display:block; }
+      .intro h1 { font-size:clamp(2.7rem,10vw,4rem); }
+      .intro p { margin-top:20px; }
+    }
   </style>
 </head>
 <body>
@@ -59,27 +74,27 @@
   </header>
   <main>
     <div class="intro">
-      <h1>Web design for research and public history.</h1>
-      <p>I’m Sandeep, a computer science student. I design WordPress pages, build the tools behind them, and prepare content that other people can maintain.</p>
+      <h1>Sandeep<br><i>Madhavarapu.</i></h1>
+      <p>I study computer science and build websites. Two of my recent projects started with very different materials: a scan illustration I drew for a fictional lab, and archival records for a museum exhibition.</p>
     </div>
     <article class="project" id="work" tabindex="-1" aria-labelledby="kinetic">
       <figure class="preview"><img src="https://sandeepmadhavarapu.github.io/kinetic-lab/wp-content/uploads/2026/12/kl-hero-scan.png" alt="Original scan illustration from the Kinetic Imaging Lab homepage"></figure>
       <div><p class="label">WordPress + Elementor · Fictional lab</p>
         <h2 id="kinetic">Kinetic Imaging Lab</h2>
-        <p>I took the homepage from a Google Stitch design to a responsive Elementor build. I drew the scan illustration and wrote a PHP child theme so an editor can manage publications as WordPress records.</p>
-        <div class="actions"><a class="primary" href="https://sandeepmadhavarapu.github.io/kinetic-lab/">Visit the lab concept</a><a href="https://github.com/SandeepMadhavarapu/kinetic-lab">Inspect the static export</a></div>
+        <p>I sketched the page in Stitch and built it in Elementor. My favorite detail is behind the publication list: add a paper in WordPress and it appears on the page without anyone touching the layout.</p>
+        <div class="actions"><a class="primary" href="https://sandeepmadhavarapu.github.io/kinetic-lab/">Visit the lab concept</a><a href="https://github.com/SandeepMadhavarapu/kinetic-lab">View source</a></div>
       </div>
     </article>
     <article class="project" aria-labelledby="ihh">
-      <div class="preview collection" aria-hidden="true"><strong>Immigrant<br>Hall of Honor</strong><span>A register of arrivals &amp; their records</span></div>
+      <div class="preview collection" aria-hidden="true"><strong>1847 — 1961</strong><span>Levi Strauss · Bavaria · 1847<br>Irving Berlin · Russian Empire · 1893 (approx.)<br>Celia Cruz · Cuba · 1961</span></div>
       <div><p class="label">Museum editorial design · ChallengeX first place</p>
         <h2 id="ihh">Immigrant Hall of Honor</h2>
-        <p>I delivered ten inductee profiles as paste-ready WordPress pages and a 23-page exhibition demo. Automated accessibility testing reported zero axe violations across the 22 pages tested.</p>
+        <p>I prepared ten profiles for the museum to paste into WordPress. The handover includes the copy, image credits, and source records together, so the next editor can trace a detail back to its original record.</p>
         <div class="actions"><a class="primary" href="https://sandeepmadhavarapu.github.io/ihh-proof-of-arrival/">Explore the exhibition</a><a href="https://github.com/SandeepMadhavarapu/ihh-proof-of-arrival/blob/main/handover/INSTALL.md">Read the WordPress handover</a></div>
       </div>
     </article>
     <section class="museum" aria-labelledby="engineering"><h2 id="engineering">Museum of Inventions</h2>
-      <p>Explore four interactive engineering exhibits, from a financial ledger to a probability simulator.</p>
+      <p>I turned four of my engineering projects into an interactive gallery. Pick an object to open the project behind it.</p>
       <div class="actions"><a href="museum.html">Enter the engineering museum →</a></div>
     </section>
   </main>
