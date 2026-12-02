@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sandeep Madhavarapu | Web design &amp; engineering</title>
+  <title>Sandeep Madhavarapu | Computer science at GMU</title>
   <meta name="description" content="Selected WordPress, Elementor and editorial web design by Sandeep Madhavarapu, with an interactive collection of engineering projects.">
   <meta name="theme-color" content="#faf8f1">
   <script>
@@ -84,6 +84,22 @@
     .museum { color:#faf8f1; background:#193d32; border-radius:6px; padding:clamp(24px,5vw,56px); }
     .museum a { color:#fae0a2; }
     @media (hover:hover) { .collection summary:hover { color:#ffe59d; } .primary:hover { background:#103f30; } }
+  
+    .personal { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(28px,6vw,88px); align-items:center; padding:clamp(40px,6vw,80px) 0; }
+    .bio h1 { font-size:clamp(3rem,6vw,5.6rem); letter-spacing:-.055em; }
+    .bio h1 i { color:#165740; }
+    .affiliation { color:#635035; font-weight:650; font-size:.92rem; }
+    .bio .lede { font:400 clamp(1.5rem,2.4vw,2.1rem)/1.22 Georgia,serif; margin:24px 0 12px; }
+    .bio p { max-width:59ch; }
+    .work-link,.notebook a { display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
+    .notebook { color:#fff7df; background:#213e33; border-radius:3px 14px 14px 3px; border-left:6px solid #b69358; padding:clamp(24px,3.5vw,48px); box-shadow:4px 5px 0 #e1dbc9,7px 8px 0 #c9c1ae; }
+    .notebook h2 { font:italic 400 clamp(1.9rem,3vw,2.8rem)/1.1 Georgia,serif; margin:0 0 24px; }
+    .notebook details { border-top:1px solid #839482; }
+    .notebook summary { cursor:pointer; padding:14px 0; font-weight:600; min-height:44px; }
+    .notebook p { margin:0; color:#f2ecda; font-size:1rem; }
+    .notebook a { color:#ffdf9e; margin-bottom:10px; }
+    .notebook :focus-visible { outline:3px solid #ffe59d; outline-offset:3px; }
+    @media(max-width:760px) { .personal { grid-template-columns:1fr; } .bio h1 { font-size:clamp(2.8rem,10vw,4.4rem); } }
   </style>
 </head>
 <body>
@@ -93,10 +109,22 @@
     <nav aria-label="Portfolio"><a href="#work">Web design</a><a href="museum.html">Engineering museum</a></nav>
   </header>
   <main>
-    <div class="intro">
-      <h1>Sandeep<br><i>Madhavarapu.</i></h1>
-      <p>I study computer science and build websites. Two of my recent projects started with very different materials: a scan illustration I drew for a fictional lab, and archival records for a museum exhibition.</p>
-    </div>
+    <section class="personal" aria-labelledby="my-name">
+      <div class="bio">
+        <p class="affiliation">Computer science · George Mason University</p>
+        <h1 id="my-name">Sandeep<br><i>Madhavarapu.</i></h1>
+        <p class="lede">When should a computer admit it can’t read the page?</p>
+        <p>That question came up while I was building ClaimGuard. A claims clerk needs the right payer reference. If the scan is blurry, a confident guess just gives someone another mistake to catch.</p>
+        <p>I’m a CS undergraduate at GMU in Fairfax, interested in machine learning and how people use it. I also build websites. Sometimes my favorite part of a project is a small detail, like letting a museum editor trace a photograph back to its source.</p>
+        <a class="work-link" href="#work">See my web design work ↓</a>
+      </div>
+      <aside class="notebook" aria-labelledby="notebook-title">
+        <h2 id="notebook-title">From my project notebook</h2>
+        <details name="notes" open><summary>What did the scan actually say?</summary><p>In ClaimGuard, I tested what happened to the same extraction task on clean pages and degraded copies. One low-resolution copy produced a wrong value. That’s the kind of case I want to understand.</p><a href="https://claimguard-hackathon.vercel.app/?judge=1">Try ClaimGuard</a></details>
+        <details name="notes"><summary>Who gets power when the lights go out?</summary><p>For Hollow Twin, our hackathon team imagined an underground city with nine levels. I worked on the backend API, the messages moving between devices, and the sensor node.</p><a href="https://hollow-twin.vercel.app/">Explore Hollow Twin</a></details>
+        <details name="notes"><summary>Where did this museum record come from?</summary><p>For the Immigrant Hall of Honor, I prepared ten profiles with their image credits and sources. I wanted the next editor to be able to follow the evidence without asking me where I found it.</p><a href="#ihh">See the museum project</a></details>
+      </aside>
+    </section>
     <article class="project" id="work" tabindex="-1" aria-labelledby="kinetic">
       <figure class="preview scan"><div class="scan-stage"><img src="https://sandeepmadhavarapu.github.io/kinetic-lab/wp-content/uploads/2026/12/kl-hero-scan.png" alt="Original scan illustration from the Kinetic Imaging Lab homepage"></div><figcaption><label for="zoom">Inspect the illustration</label><input id="zoom" type="range" min="100" max="200" step="5" value="100"><output for="zoom" id="scale">100%</output></figcaption></figure>
       <div><p class="label">WordPress + Elementor · Fictional lab</p>
