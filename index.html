@@ -64,6 +64,26 @@
       .intro h1 { font-size:clamp(2.7rem,10vw,4rem); }
       .intro p { margin-top:20px; }
     }
+  
+    .intro { border-bottom:3px double var(--rule); }
+    .intro + .project { border-top:0; }
+    .scan { background:#e8eee4; box-shadow:0 12px 32px -18px #273a2f80; }
+    .scan-stage { overflow:hidden; background:radial-gradient(ellipse at center,#fcfdf6,#d7e5da); }
+    .scan-stage img { transform:scale(var(--zoom,1)); }
+    .scan figcaption { display:none; }
+    .scan.ready figcaption { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; padding:10px 16px; background:#193d32; color:#fff; font-size:.9rem; }
+    .scan input { flex:1; min-width:85px; height:44px; accent-color:#e8c77c; cursor:pointer; }
+    .scan output { min-width:4ch; font-variant-numeric:tabular-nums; }
+    .collection { aspect-ratio:auto; padding:clamp(20px,4vw,42px); }
+    .collection h3 { margin-bottom:16px; font-size:2.25rem; }
+    .collection details { border-top:1px solid #a99271; }
+    .collection summary { min-height:44px; padding:10px 0; cursor:pointer; font-variant-numeric:tabular-nums; }
+    .collection summary b { margin-left:10px; font-family:Georgia,serif; }
+    .collection details p { margin:0 0 16px; font-size:1rem; color:#eddbc3; }
+    .collection summary:focus-visible,.scan input:focus-visible { outline:3px solid #ffe59d; outline-offset:2px; }
+    .museum { color:#faf8f1; background:#193d32; border-radius:6px; padding:clamp(24px,5vw,56px); }
+    .museum a { color:#fae0a2; }
+    @media (hover:hover) { .collection summary:hover { color:#ffe59d; } .primary:hover { background:#103f30; } }
   </style>
 </head>
 <body>
@@ -78,7 +98,7 @@
       <p>I study computer science and build websites. Two of my recent projects started with very different materials: a scan illustration I drew for a fictional lab, and archival records for a museum exhibition.</p>
     </div>
     <article class="project" id="work" tabindex="-1" aria-labelledby="kinetic">
-      <figure class="preview"><img src="https://sandeepmadhavarapu.github.io/kinetic-lab/wp-content/uploads/2026/12/kl-hero-scan.png" alt="Original scan illustration from the Kinetic Imaging Lab homepage"></figure>
+      <figure class="preview scan"><div class="scan-stage"><img src="https://sandeepmadhavarapu.github.io/kinetic-lab/wp-content/uploads/2026/12/kl-hero-scan.png" alt="Original scan illustration from the Kinetic Imaging Lab homepage"></div><figcaption><label for="zoom">Inspect the illustration</label><input id="zoom" type="range" min="100" max="200" step="5" value="100"><output for="zoom" id="scale">100%</output></figcaption></figure>
       <div><p class="label">WordPress + Elementor · Fictional lab</p>
         <h2 id="kinetic">Kinetic Imaging Lab</h2>
         <p>I sketched the page in Stitch and built it in Elementor. My favorite detail is behind the publication list: add a paper in WordPress and it appears on the page without anyone touching the layout.</p>
@@ -86,7 +106,10 @@
       </div>
     </article>
     <article class="project" aria-labelledby="ihh">
-      <div class="preview collection" aria-hidden="true"><strong>1847 — 1961</strong><span>Levi Strauss · Bavaria · 1847<br>Irving Berlin · Russian Empire · 1893 (approx.)<br>Celia Cruz · Cuba · 1961</span></div>
+      <div class="preview collection"><h3>Arrival records</h3>
+      <details open name="arrival"><summary>1847 <b>Levi Strauss</b></summary><p>Arrived from Bavaria.</p></details>
+      <details name="arrival"><summary>c. 1893 <b>Irving Berlin</b></summary><p>Arrived from the Russian Empire.</p></details>
+      <details name="arrival"><summary>1961 <b>Celia Cruz</b></summary><p>Arrived from Cuba.</p></details></div>
       <div><p class="label">Museum editorial design · ChallengeX first place</p>
         <h2 id="ihh">Immigrant Hall of Honor</h2>
         <p>I prepared ten profiles for the museum to paste into WordPress. The handover includes the copy, image credits, and source records together, so the next editor can trace a detail back to its original record.</p>
@@ -100,5 +123,18 @@
   </main>
   <footer><span>Sandeep Madhavarapu</span><a href="https://github.com/SandeepMadhavarapu">GitHub profile</a></footer>
 </div>
+<script>
+    const zoom = document.getElementById('zoom');
+    const scan = zoom.closest('.scan');
+    const scale = document.getElementById('scale');
+    function updateZoom() {
+      scan.style.setProperty('--zoom', Number(zoom.value) / 100);
+      scale.value = zoom.value + '%';
+      zoom.setAttribute('aria-valuetext', zoom.value + ' percent');
+    }
+    zoom.addEventListener('input', updateZoom);
+    updateZoom();
+    scan.classList.add('ready');
+  </script>
 </body>
 </html>
